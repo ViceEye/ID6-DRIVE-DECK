@@ -1,0 +1,13 @@
+# Framebuffer hash of every 'deck snapshots' state (FNV over the pixels; src/main.cpp FrameHash). Mac and QNX agree.
+# Regenerate only after checking the new PNGs against the design: scripts/check-snapshots.sh --update
+01-overview-warm 8fa8b8cf79b59146
+02-engine 8d60f2efa0f1dd2b
+03-fuel 110806ad8eff799b
+04-dynamics d73a46479b1eab0d
+05-diagnostics 8a5f6f6db6bbb8fb
+06-detail-rpm 0ea3ca60e3c8dff3
+07-settings 7acf1b03d1fe5dbb
+08-pick-arc be82dd25de5f86d3
+09-overview-warn 1aa073ede6c5a72c
+10-overview-cold 104b61f90b9cbb9d
+11-overview-nodata 9a11c4b178866849

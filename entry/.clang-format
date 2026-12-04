@@ -1,0 +1,3 @@
+# The plugin is built as gnu++98 (the head unit's C++ runtime): keep `> >` in nested templates.
+BasedOnStyle: InheritParentConfig
+Standard: c++03

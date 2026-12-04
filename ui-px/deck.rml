@@ -1,0 +1,169 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<rml>
+<head>
+	<title>F36 Drive Deck · 像素</title>
+	<link type="text/rcss" href="deck.rcss"/>
+</head>
+<body data-model="deck">
+<div class="tab" data-for="tab : tabs" data-class-t1="it_index == 1" data-class-t2="it_index == 2" data-class-t3="it_index == 3" data-class-t4="it_index == 4"
+	data-class-on="page == it_index" data-class-f="focus == it_index && detail < 0 && view == 0">
+	<span class="tl">{{tab.zh}}</span>
+	<div class="tu"></div>
+</div>
+
+<!-- Overview -->
+<div id="ov" data-if="page == 0 && detail < 0 && view == 0">
+	<div class="box" id="left"></div>
+	<div class="box row" data-for="s : vbars" data-class-r1="it_index == 1" data-class-r2="it_index == 2" data-class-f="focus == it_index + 5">
+		<span class="lab">{{s.zh}}</span>
+		<div class="val"><span class="v48" data-class-crit="s.st == 3" data-class-none="s.st == 4">{{s.text}}</span><span class="u u4">{{s.unit}}</span></div>
+		<div class="trk w300"></div>
+		<div class="fil" data-if="s.bar_b > 0" data-style-left="(23 + s.bar_a) + 'dp'" data-style-width="s.bar_b + 'dp'"
+			data-class-t="s.temp" data-class-cold="s.st == 1" data-class-warn="s.st == 2 || s.st == 3"></div>
+	</div>
+
+	<div class="box" id="ring" data-class-f="focus == 8">
+		<span class="lab" id="rlab">{{arc.zh}}</span>
+		<arcgauge id="gauge" data-attr-value="arc.norm" data-attr-peak="arc.peak" data-attr-warn="arc.warn" data-attr-tone="arc.tone"/>
+		<div id="rval"><span class="v72" data-class-warn="arc.st == 2 || arc.st == 3" data-class-none="arc.st == 4">{{arc.text}}</span></div>
+		<span id="runit" class="u">{{arc.unit}}</span>
+		<span id="rmin">{{arc.minl}}</span>
+		<span id="rmax">{{arc.maxl}}</span>
+		<span id="rpeak" data-if="arc.st != 4">峰值 {{arc.peak_text}}</span>
+	</div>
+
+	<div class="box cell" data-for="s : minis" data-class-c1="it_index == 1" data-class-crit="s.st == 3">
+		<span class="lab">{{s.zh}}</span>
+		<div class="val"><span class="v36" data-class-crit="s.st == 3" data-class-none="s.st == 4">{{s.text}}</span><span class="u">{{s.unit}}</span></div>
+		<div class="trk w182"></div>
+		<div class="fil" data-if="s.bar_b > 0" data-style-left="(17 + s.bar_a) + 'dp'" data-style-width="s.bar_b + 'dp'"
+			data-class-t="s.temp" data-class-cold="s.st == 1" data-class-warn="s.st == 2 || s.st == 3"></div>
+	</div>
+	<div class="box cell" data-for="s : reads" data-class-c2="it_index == 0" data-class-c3="it_index == 1" data-class-c4="it_index == 2" data-class-c5="it_index == 3"
+		data-class-crit="s.st == 3" data-class-f="focus == it_index + 9">
+		<span class="lab">{{s.zh}}</span>
+		<div class="val"><span class="v36" data-class-crit="s.st == 3" data-class-none="s.st == 4">{{s.text}}</span><span class="u">{{s.unit}}</span></div>
+		<div class="trk w182"></div>
+		<div class="fil" data-if="s.bar_b > 0" data-style-left="(17 + s.bar_a) + 'dp'" data-style-width="s.bar_b + 'dp'"
+			data-class-t="s.temp" data-class-cold="s.st == 1" data-class-warn="s.st == 2 || s.st == 3"></div>
+	</div>
+
+	<div class="box" id="foot">
+		<span class="lab grey" id="wlab">热车</span>
+		<div class="trk" id="wtrk"></div>
+		<div class="fil" id="wfil" data-if="warm_px > 0" data-style-width="warm_px + 'dp'" data-class-ready="warm_ready"></div>
+		<span id="wtext" data-class-ready="warm_ready">{{warm_text}}</span>
+		<div id="trips">
+			<span class="grey">本次最高</span>
+			<span class="trip" data-for="t : trips"><span class="grey">{{t.k}} </span><span class="tv">{{t.v}}</span><span class="grey">{{t.u}}</span></span>
+		</div>
+	</div>
+</div>
+
+<!-- Engine / fuel -->
+<div id="grid" data-if="(page == 1 || page == 2) && detail < 0 && view == 0">
+	<div class="box tile" data-for="t : tiles" data-class-g1="it_index == 1" data-class-g2="it_index == 2" data-class-g3="it_index == 3"
+		data-class-g4="it_index == 4" data-class-g5="it_index == 5" data-class-g6="it_index == 6" data-class-g7="it_index == 7"
+		data-class-crit="t.st == 3" data-class-f="focus == it_index + 5">
+		<span class="lab">{{t.zh}}</span>
+		<span class="note pend" data-if="t.st == 4 && t.pend != ''">{{t.pend}}</span>
+		<span class="note" data-if="t.st != 4 && t.peak >= 0">{{t.peakl}}</span>
+		<div class="val"><span class="v72" data-class-crit="t.st == 3" data-class-none="t.st == 4">{{t.text}}</span><span class="u u10">{{t.unit}}</span></div>
+		<div class="trk w251"></div>
+		<div class="fil" data-if="t.bar_b > 0" data-style-left="(23 + t.bar_a) + 'dp'" data-style-width="t.bar_b + 'dp'"
+			data-class-t="t.temp" data-class-cold="t.st == 1" data-class-warn="t.st == 2 || t.st == 3"></div>
+		<div class="pk" data-if="t.st != 4 && t.peak >= 0" data-style-left="(21 + t.peak) + 'dp'"></div>
+	</div>
+</div>
+
+<!-- Dynamics: speed + gear | G ball | steering, yaw, pedal -->
+<div id="dyn" data-if="page == 3 && detail < 0 && view == 0">
+	<div class="box" id="dyna" data-class-f="focus == 5">
+		<span class="lab" id="dlab">车速</span>
+		<div id="dval"><span class="v144" data-class-none="dyn_speed == '--'">{{dyn_speed}}</span><span class="u" id="dunit">{{spd_unit}}</span></div>
+		<div class="trk" id="dtrk"></div>
+		<div class="fil" id="dfil" data-if="dyn_bar > 0" data-style-width="dyn_bar + 'dp'"></div>
+		<span class="lab" id="glab">挡位</span>
+		<div id="gears" data-if="gear_on >= 0"><span class="gr" data-class-on="gear_on == 0">P</span><span class="gr" data-class-on="gear_on == 1">R</span><span class="gr" data-class-on="gear_on == 2">N</span><span class="gr" data-class-on="gear_on == 3">{{gear_d}}</span></div>
+		<div id="gears" data-if="gear_on < 0"><span class="gr none">--</span></div>
+	</div>
+	<div class="box" id="dynb">
+		<gball id="gball" data-attr-lat="g_x" data-attr-lon="g_y" data-attr-dot="g_dot ? 1 : 0" data-attr-peak="g_pk"/>
+		<span class="lab" id="gtitle">G 值</span>
+		<span class="gk" id="glat">横 <span class="gv">{{g_lat}}</span></span>
+		<span class="gk" id="glon">纵 <span class="gv">{{g_lon}}</span></span>
+	</div>
+	<div class="box drow2" data-for="s : dyn_rows" data-class-d1="it_index == 1" data-class-d2="it_index == 2" data-class-f="focus == it_index + 6">
+		<span class="lab">{{s.zh}}</span>
+		<div class="val"><span class="v48" data-class-none="s.st == 4">{{s.text}}</span><span class="u u4">{{s.unit}}</span></div>
+		<div class="trk w360"></div>
+		<div class="mid" data-if="it_index < 2"></div>
+		<div class="fil" data-if="s.bar_b > 0" data-style-left="(23 + s.bar_a) + 'dp'" data-style-width="s.bar_b + 'dp'"></div>
+	</div>
+</div>
+
+<!-- Diagnostics -->
+<div id="diag" data-if="page == 4 && detail < 0 && view == 0">
+	<div class="box drow" data-for="c : codes" data-class-d1="it_index == 1" data-class-d2="it_index == 2" data-class-f="focus == it_index + 5">
+		<span class="code">{{c.code}}</span>
+		<span class="cnote">{{c.status}}　{{c.desc}}</span>
+	</div>
+	<div class="box dcard" data-for="c : cards" data-class-d1="it_index == 1" data-class-d2="it_index == 2">
+		<span class="lab">{{c.label}}</span>
+		<span class="cpend" data-if="c.note != ''">{{c.note}}</span>
+		<div class="val"><span class="v48" data-class-none="c.text == '--'">{{c.text}}</span><span class="u u4">{{c.unit}}</span></div>
+		<div class="trk w384"></div>
+		<div class="fil" data-if="c.fill > 0" data-style-width="c.fill + 'dp'" data-class-t="c.temp"></div>
+	</div>
+</div>
+
+<!-- Single-value detail -->
+<div id="detail" data-if="detail >= 0 && view == 0">
+	<div class="box" id="deta" data-class-crit="dv.st == 3">
+		<span class="lab">{{dv.zh}}</span>
+		<div id="detv"><span class="v144" data-class-warn="dv.st == 2 || dv.st == 3" data-class-none="dv.st == 4">{{dv.text}}</span><span class="u48">{{dv.unit}}</span></div>
+		<div class="trk w760" id="dettrk"></div>
+		<div class="fil" id="detfil" data-if="dv.bar_b > 0" data-style-left="(23 + dv.bar_a) + 'dp'" data-style-width="dv.bar_b + 'dp'"
+			data-class-t="dv.temp" data-class-cold="dv.st == 1" data-class-warn="dv.st == 2 || dv.st == 3"></div>
+	</div>
+	<div class="box" id="detb">
+		<div class="stat" data-for="s : dstats" data-class-s1="it_index == 1" data-class-s2="it_index == 2">
+			<span class="sk">{{s.k}}</span><span class="sv">{{s.v}}</span>
+		</div>
+	</div>
+	<div class="box" id="detc">
+		<div class="col" data-for="c : dcols" data-style-left="(23 + it_index * 40) + 'dp'" data-style-height="c.h + 'dp'"
+			data-class-t="dv.temp" data-class-cold="c.cls == 1" data-class-warn="c.cls == 2 || c.cls == 3" data-class-now="c.cls == 5"></div>
+		<div id="limit" data-if="dwarn >= 0" data-style-bottom="(17 + dwarn) + 'dp'"></div>
+	</div>
+</div>
+
+<!-- Settings / data picker -->
+<div id="settings" data-if="view > 0">
+	<div class="box" id="seta">
+		<span id="stitle">{{set_title}}</span>
+		<span id="spos">{{set_pos}}</span>
+		<div class="srow" data-for="r : set_rows" data-class-s1="it_index == 1" data-class-s2="it_index == 2" data-class-s3="it_index == 3"
+			data-class-s4="it_index == 4" data-class-on="r.on">
+			<span class="smark" data-if="r.mark != ''" data-class-cur="r.cur">{{r.mark}}</span>
+			<span class="slab" data-class-m="r.mark != ''">{{r.label}}</span>
+			<span class="sval">{{r.value}}</span>
+		</div>
+	</div>
+	<div class="box" id="setb">
+		<div class="pv" data-for="p : preview" data-class-on="p.on" data-style-left="(21 + p.x) + 'dp'" data-style-top="(25 + p.y) + 'dp'"
+			data-style-width="p.w + 'dp'" data-style-height="p.h + 'dp'"><span>{{p.label}}</span></div>
+		<span id="shint">{{set_hint}}</span>
+	</div>
+</div>
+
+<!-- Glyph warm-up: keeps every glyph a value can use, at every size, in the font atlas, so a new digit never
+     regenerates the atlas texture (which redraws all text). Off-screen. -->
+<div id="warmup">
+	<span style="font-size: 144dp;">0123456789.+-</span><span style="font-size: 72dp;">0123456789.+-</span>
+	<span style="font-size: 48dp;">0123456789.+-ABCDEF km/h</span><span style="font-size: 36dp;">0123456789.+-</span>
+	<span style="font-size: 24dp;">0123456789.+-% °C bar rpm kW Nm V km/h L/h L λ ° 峰值</span>
+</div>
+
+</body>
+</rml>

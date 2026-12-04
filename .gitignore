@@ -1,0 +1,21 @@
+/build/
+/dist/
+# your settings and your car's files: never committed
+/local.env
+/car-libs/
+/.venv/
+# nbt-ssh state (host keys, session, logs) and password config files
+/nbt-ssh/state/
+/nbt-ssh/logs/
+/nbt-ssh/*.conf
+/nbt-ssh/*.env
+/nbt-ssh/.env
+/nbt-ssh/*.yaml
+/nbt-ssh/*.yml
+/nbt-ssh/*.toml
+/nbt-ssh/*.json
+# downloaded by scripts/fetch-font.sh
+/third_party/fusion-pixel/
+/notes/
+.DS_Store
+__pycache__/

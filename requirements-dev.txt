@@ -1,0 +1,2 @@
+clang-format==23.1.5
+black==25.11.0
